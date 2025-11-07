@@ -1,0 +1,165 @@
+
+:root {
+    --color-acento-rojo: #ff073a;
+    --color-fondo-negro: #000000;
+    --color-azul-neon: #00ffff;
+    --color-azul-oscuro: #0a0f1f;
+    --color-texto-base: #e0f7ff;
+    --brillo-azul: 0 0 8px var(--color-azul-neon);
+    --brillo-azul-intenso: 0 0 15px rgba(0, 255, 255, 0.8);
+}
+
+body {
+    font-family: 'Orbitron', 'Segoe UI', sans-serif;
+    background-color: var(--color-azul-oscuro);
+    color: var(--color-texto-base);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.cabecera {
+    width: 100%;
+    background-color: var(--color-fondo-negro);
+    color: var(--color-azul-neon);
+    text-align: center;
+    padding: 20px 0;
+    margin-bottom: 30px;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+    border-bottom: 2px solid var(--color-azul-neon);
+    font-size: 1.8em;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-shadow: var(--brillo-azul);
+}
+
+.contenedor-principal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.formulario-registro {
+    background-color: #02060f;
+    border: 2px solid var(--color-azul-neon);
+    border-radius: 10px;
+    box-shadow: var(--brillo-azul);
+    padding: 30px;
+    width: 90%;
+    max-width: 500px;
+    margin-bottom: 40px;
+}
+
+.formulario-registro h2 {
+    text-align: center;
+    color: var(--color-azul-neon);
+    text-shadow: var(--brillo-azul);
+    margin-bottom: 25px;
+    font-size: 1.6em;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+label {
+    font-weight: bold;
+    color: var(--color-azul-neon);
+    text-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+}
+
+input, select, textarea {
+    background-color: var(--color-fondo-negro);
+    border: 2px solid var(--color-azul-neon);
+    border-radius: 5px;
+    color: var(--color-texto-base);
+    padding: 10px;
+    font-size: 1em;
+    box-shadow: var(--brillo-azul);
+    transition: all 0.3s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #666;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    box-shadow: var(--brillo-azul-intenso);
+    border-color: #33ffff;
+}
+
+#contador {
+    font-size: 0.85em;
+    color: #aaa;
+    margin-top: 5px;
+}
+
+.campo-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.campo-checkbox label {
+    color: var(--color-texto-base);
+}
+
+.botones {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+button {
+    flex: 1;
+    margin: 0 5px;
+    padding: 10px 0;
+    background-color: var(--color-azul-neon);
+    color: var(--color-fondo-negro);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    box-shadow: var(--brillo-azul);
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background-color: #33ffff;
+    box-shadow: var(--brillo-azul-intenso);
+    transform: scale(1.05);
+}
+
+footer {
+    margin-top: auto;
+    text-align: center;
+    padding: 15px 0;
+    color: var(--color-azul-neon);
+    background-color: var(--color-fondo-negro);
+    width: 100%;
+    border-top: 2px solid var(--color-azul-neon);
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+    font-size: 0.9em;
+}
+
+.error {
+    color: var(--color-acento-rojo);
+    font-size: 0.9em;
+    margin-top: 4px;
+    margin-bottom: 0;
+    text-shadow: 0 0 6px rgba(255, 7, 58, 0.6);
+    font-weight: bold;
+    display: block;
+    min-height: 1.1em;
+}
