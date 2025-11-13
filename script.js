@@ -1,6 +1,23 @@
+const form2 = document.getElementById("formulario");
+const campos = [
+  "nombre",
+  "apellido",
+  "email",
+  "edad",
+  "nacimiento",
+  "genero",
+  "pais",
+  "descripcion",
+];
+
+const barra = document.getElementById("barra");
+
+
+
 const form = document.getElementById("formulario");
 const descripcion = document.getElementById("descripcion");
 const contador = document.getElementById("contador");
+
 const btnEnviar = document.getElementById("btnEnviar");
 const btnBorrar = document.getElementById("btnBorrar");
 
@@ -12,6 +29,7 @@ btnBorrar.addEventListener("click", () => {
   form.reset();
   contador.textContent = "0/150 caracteres";
   document.querySelectorAll(".error").forEach((e) => (e.textContent = ""));
+  resetearFormulario ();
 });
 
 btnEnviar.addEventListener("click", validarYDescargar);
@@ -100,5 +118,35 @@ function validarYDescargar() {
     URL.revokeObjectURL(url);
 
     alert(" Formulario válido. Se ha generado el archivo JSON.");
-  }
+  };
+
+
 }
+function actualizaProgreso() {
+  let completados = 0;
+  const total = campos.length;
+
+
+  campos.forEach((id) => {
+    const campo = document.getElementById(id);
+
+    if (campo.type !== "checkbox") {
+      if (campo.value && campo.value.trim() !== "") {
+        completados++;
+      }
+    }
+  });
+  const porcentaje = Math.round((completados / total) * 100);
+  barra.style.width = porcentaje + "%";
+
+};
+
+function resetearFormulario() {
+  barra.style.width = "0%";
+  contador.textContent = "0";
+}
+campos.forEach((id) => {
+  const campo = document.getElementById(id);
+  campo.addEventListener("input", actualizaProgreso);
+  campo.addEventListener("change", actualizaProgreso);
+});
